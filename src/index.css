@@ -35,9 +35,17 @@ body {
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
+header {
+  margin-bottom: 1.25rem;
+}
 h1 {
-  margin: 0 0 1rem;
+  margin: 0;
   font-size: 1.5rem;
+}
+.tanggal {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 form {
   display: flex;
@@ -69,6 +77,27 @@ button {
 button:hover {
   filter: brightness(1.1);
 }
+.filter {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.filter button {
+  flex: 1;
+  padding: 0.4rem 0.5rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.filter button:hover {
+  color: var(--text);
+}
+.filter button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
 ul {
   list-style: none;
   padding: 0;
@@ -77,17 +106,22 @@ ul {
 li {
   display: flex;
   align-items: center;
+  gap: 0.6rem;
   padding: 0.6rem 0.5rem;
   border-bottom: 1px solid var(--border);
 }
 li:last-child {
   border-bottom: none;
 }
-li span {
+li .teks {
   flex: 1;
-  cursor: pointer;
 }
-li.done span {
+li input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+li.done .teks {
   text-decoration: line-through;
   color: var(--muted);
 }
@@ -107,7 +141,18 @@ li button:hover {
 }
 footer {
   margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   color: var(--muted);
   font-size: 0.85rem;
-  text-align: center;
+}
+footer .link {
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+  font-size: 0.85rem;
+}
+footer .link:hover {
+  color: var(--accent);
 }
